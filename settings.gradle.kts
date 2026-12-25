@@ -312,6 +312,10 @@ include(
 )
 
 include(
+    ":feature:mcp",
+)
+
+include(
     ":feature:thundermail:api",
     ":feature:thundermail:internal",
 )
