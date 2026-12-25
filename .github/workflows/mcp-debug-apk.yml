@@ -1,0 +1,36 @@
+---
+name: MCP debug APK
+
+on:
+  pull_request:
+    paths-ignore:
+      - '.idea/**'
+      - '**.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  assemble-thunderbird-debug:
+    name: Assemble Thunderbird foss debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout the repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+
+      - name: Setup Gradle environment
+        uses: ./.github/actions/setup-gradle
+
+      - name: Assemble Thunderbird foss debug
+        run: ./gradlew :app-thunderbird:assembleFossDebug -Pminify=false
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: thunderbird-foss-debug-apk
+          path: app-thunderbird/build/outputs/apk/foss/debug/*.apk
+          if-no-files-found: error

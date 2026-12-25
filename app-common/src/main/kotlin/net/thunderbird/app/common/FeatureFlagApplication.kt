@@ -10,6 +10,7 @@ import net.thunderbird.core.featureflag.data.configstore.FeatureFlagConfigStore
 import net.thunderbird.core.featureflag.provider.context.FeatureFlagContext.Value
 import net.thunderbird.core.featureflag.provider.evaluator.MultiFeatureFlagProviderEvaluator
 import net.thunderbird.core.featureflag.provider.initializeFeatureFlags
+import net.thunderbird.feature.mcp.service.McpServerController
 import org.koin.android.ext.android.inject
 
 private const val TAG = "FeatureFlagApplication"
@@ -27,6 +28,7 @@ abstract class FeatureFlagApplication : BaseApplication() {
     protected abstract val buildType: String
     private val evaluator: MultiFeatureFlagProviderEvaluator by inject()
     private val targetingKeyStore: FeatureFlagConfigStore by inject()
+    private val mcpServerController: McpServerController by inject()
 
     private val featureFlagScope = CoroutineScope(
         SupervisorJob() + Dispatchers.Main +
@@ -37,6 +39,7 @@ abstract class FeatureFlagApplication : BaseApplication() {
 
     override fun onCreate() {
         super.onCreate()
+        mcpServerController.restoreIfEnabled()
         featureFlagScope.launch {
             initializeFeatureFlags(
                 evaluator = evaluator,

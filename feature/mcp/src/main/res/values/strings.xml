@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mcp_settings_title">AI agent access (MCP)</string>
+    <string name="mcp_settings_enable">Enable MCP server</string>
+    <string name="mcp_settings_enable_summary">Lets a trusted agent on your local network read and send mail through this app. Off by default.</string>
+    <string name="mcp_settings_port">Port</string>
+    <string name="mcp_settings_url">Server URL</string>
+    <string name="mcp_settings_token">Bearer token</string>
+    <string name="mcp_settings_copy_url">Copy URL</string>
+    <string name="mcp_settings_copy_token">Copy token</string>
+    <string name="mcp_settings_regenerate_token">Regenerate token</string>
+    <string name="mcp_settings_save_port">Save port</string>
+    <string name="mcp_settings_status_running">Running</string>
+    <string name="mcp_settings_status_stopped">Stopped</string>
+    <string name="mcp_settings_copied">Copied</string>
+    <string name="mcp_settings_warning">Anyone with the token and network access can read and send mail. Keep the token private and disable the server when you are not using it.</string>
+    <string name="mcp_notification_channel">MCP server</string>
+    <string name="mcp_notification_title">Thunderbird MCP server</string>
+    <string name="mcp_notification_text">Listening on %1$s</string>
+    <string name="mcp_notification_stop">Stop</string>
+</resources>
